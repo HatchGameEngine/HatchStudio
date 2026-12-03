@@ -126,7 +126,6 @@ struct UsedSound {
 
 namespace GameLinker {
     extern HatchFunctionSet HatchFuncs;
-    extern ServicesFunctionSet ServiceFuncs;
     extern GameState State;
     extern Entity* CurrentEntity;
 

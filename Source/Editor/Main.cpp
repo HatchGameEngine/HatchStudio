@@ -18,7 +18,6 @@
 #include <Hatch/Math.h>
 #include <Hatch/Resources.h>
 #include <Hatch/Scene.h>
-#include <Hatch/Services.h>
 #include <Hatch/Strings.h>
 
 #include <chrono>
@@ -653,8 +652,6 @@ struct HatchStudioForm : Form {
     char* CurrentProjectFolderPath = NULL;
 
     CString ProjectName = NULL;
-    CString PresenceState = "";
-    Sint64  PresenceStartTime = 0;
     HatchStudioSettings* Preferences = NULL;
     ArrayList<ResourceEditor*> Editors;
     TabControl* MainTabControl = NULL;
@@ -703,16 +700,6 @@ struct HatchStudioForm : Form {
         Form::OnClosed(e);
     }
 
-    void UpdatePresence() {
-        char stringBuffer[256];
-        if (CurrentProject != NULL) {
-            sprintf(stringBuffer, "Working on \"%s\"", CurrentProject->ProjectName);
-            GameLinker::ServiceFuncs.UserData.UpdateRichPresence(PresenceState, stringBuffer, "logo", PresenceStartTime, 0);
-        }
-        else {
-            GameLinker::ServiceFuncs.UserData.UpdateRichPresence("", "", "logo", PresenceStartTime, 0);
-        }
-    }
     void ReflectProjectNameChange() {
         if (CurrentProject == NULL) {
             SetTitle("HatchStudio");
@@ -722,8 +709,6 @@ struct HatchStudioForm : Form {
             sprintf(stringBuffer, "%s - HatchStudio", CurrentProject->ProjectName);
             SetTitle(stringBuffer);
         }
-
-        UpdatePresence();
     }
     void ReflectCurrentFileEditorChange() {
 		char menuItemTitle[128];
@@ -1045,22 +1030,7 @@ struct HatchStudioForm : Form {
     }
 
     void OnTabChange(void* sender, EventArgs* e) {
-        int editorType = Editors[MainTabControl->SelectedIndex]->GetEditorType();
-
-        switch (editorType) {
-        case EditorTypes::SCENE:
-            PresenceState = "Editing a scene";
-            break;
-        case EditorTypes::SPRITE:
-            PresenceState = "Editing a sprite";
-            break;
-        case EditorTypes::TILECONFIG:
-            PresenceState = "Editing tile collision";
-            break;
-        }
-
         ReflectCurrentFileEditorChange();
-        UpdatePresence();
     }
 
     void Load() {
@@ -1114,9 +1084,6 @@ struct HatchStudioForm : Form {
         SDL_SetWindowPosition(UI::Graphics::Renderer::Window, SDL_WINDOWPOS_CENTERED_DISPLAY(0), SDL_WINDOWPOS_CENTERED_DISPLAY(0));
         if (Preferences->Maximized)
             SDL_MaximizeWindow(UI::Graphics::Renderer::Window);
-
-        // Set up presence timer
-        PresenceStartTime = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
 
         Studio::ResourcePathPrefix = &CurrentProjectFolderPath;
 

@@ -72,9 +72,7 @@ target_sources(${PROJECT_NAME} PUBLIC
   ${STUDIO_HATCH_DIR}/Math.cpp
   ${STUDIO_HATCH_DIR}/Resources.cpp
   ${STUDIO_HATCH_DIR}/Strings.cpp
-  ${STUDIO_HATCH_DIR}/Services/Dummy/Services.cpp
   ${STUDIO_SOURCES_DIR}/Main.cpp
-  ${STUDIO_INCLUDES_DIR}/Hatch/Libraries/ini.h
   ${STUDIO_INCLUDES_DIR}/Hatch/Libraries/miniz.h
   ${STUDIO_INCLUDES_DIR}/Hatch/Libraries/stb_truetype.h
   ${STUDIO_SOURCES_DIR}/Libraries/stb_image.h

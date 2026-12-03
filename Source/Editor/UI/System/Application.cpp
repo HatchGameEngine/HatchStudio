@@ -1,7 +1,6 @@
 #include <UI/System/Application.hpp>
 
 #include <Hatch/Memory.h>
-#include <Hatch/Services.h>
 #include <Hatch/IO/Stream.h>
 #include <Hatch/IO/FileStream.h>
 
@@ -29,8 +28,6 @@ namespace UI {
                 if (!Memory::Init())
                     return false;
 
-                Services::Init();
-
                 ::GameLinker::Init();
 
                 Game::State.ViewCount = 1;
@@ -40,8 +37,6 @@ namespace UI {
             }
             void Dispose() {
                 UI::Graphics::Renderer::Dispose();
-
-                Services::Dispose();
 
                 if (GameLinker::GameLogicSharedObject)
                     SDL_UnloadObject(GameLinker::GameLogicSharedObject);
@@ -190,7 +185,6 @@ namespace UI {
                     // Measure frame time
                     Uint32 frameTime = SDL_GetTicks();
                     {
-                        GameLinker::ServiceFuncs.Core.Run();
                         RunFrame(true);
                     }
                     frameTime = SDL_GetTicks() - frameTime;

@@ -22,7 +22,6 @@
 #include <Hatch/Memory.h>
 #include <Hatch/Resources.h>
 #include <Hatch/Scene.h>
-#include <Hatch/Services.h>
 
 #include <UI/Graphics/Renderer.hpp>
 
@@ -896,7 +895,6 @@ namespace Resources {
 
 namespace GameLinker {
     HatchFunctionSet HatchFuncs;
-    ServicesFunctionSet ServiceFuncs;
     GameState State;
 
     Class   ClassList[MAX_CLASSES];
@@ -993,7 +991,6 @@ namespace GameLinker {
         Math::SetupMathTables();
 
         memset(&HatchFuncs, 0, sizeof(HatchFuncs));
-        memcpy(&ServiceFuncs, &Services::Service, sizeof(ServiceFuncs));
 
         HatchFuncs.AllocateGlobals = [](Globals** globals, size_t size) -> void {
             // Memory::Alloc((void**)globals, size, Memory::MEMPOOL_STAGE, true);
@@ -1071,7 +1068,6 @@ namespace GameLinker {
 
         LinkData linkData;
         linkData.HatchFuncs = &HatchFuncs;
-        linkData.ServiceFuncs = &ServiceFuncs;
         linkData.CurrentEntityPtr = &CurrentEntity;
         linkData.GameStatePtr = &State;
 
