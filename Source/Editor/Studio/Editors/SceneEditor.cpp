@@ -994,6 +994,7 @@ int SceneEditor::GetEditorType() {
 bool SceneEditor::PromptImportTileset() {
     UI::SystemDialog::OpenFileData ofd;
     ofd.Title = "Open Tileset Image Files...";
+    ofd.Description = "Tileset image files (*.gif, *.png, *.htil)";
     // ofd.InitialDirectory = ProjectDirectory;
     ofd.FilterPatterns.Add("*.gif");
     ofd.FilterPatterns.Add("*.png");

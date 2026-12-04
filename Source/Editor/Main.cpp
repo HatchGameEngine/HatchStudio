@@ -397,6 +397,7 @@ struct HatchStudioForm : Form {
     static void Action_OpenProject() {
         UI::SystemDialog::OpenFileData ofd;
         ofd.Title = "Open Hatch Project...";
+        ofd.Description = "Hatch Project File (*.HPROJ)";
         // ofd.InitialDirectory = ProjectDirectory;
         ofd.FilterPatterns.Add("*.HPROJ");
         ofd.Multiselect = false;
@@ -426,10 +427,12 @@ struct HatchStudioForm : Form {
     static void Action_OpenResource() {
         UI::SystemDialog::OpenFileData ofd;
         ofd.Title = "Open a Resource from the current project...";
+        ofd.Description = "Hatch-compatible scene file (*.hscn, *.bin (RSDKv5))";
         // ofd.InitialDirectory = MainForm->CurrentProjectFilePath; + "Scene.hscn"
         ofd.FilterPatterns.Add("*.hscn");
         // ofd.FilterPatterns.Add("*.tmx");
         ofd.FilterPatterns.Add("*.bin");
+
         ofd.Multiselect = false;
 
         if (UI::SystemDialog::OpenFile(&ofd)) {
@@ -806,6 +809,7 @@ struct HatchStudioForm : Form {
 
                 UI::SystemDialog::SaveFileData sfd;
                 sfd.Title = "Select a destination for the project file...";
+                sfd.Description = "Hatch project file (*.HPROJ)";
                 // sfd.InitialDirectory = MainForm->CurrentProjectFolderPath;
                 sfd.FilterPatterns.Add("*.HPROJ");
 
