@@ -437,7 +437,7 @@ struct HatchStudioForm : Form {
 
         if (UI::SystemDialog::OpenFile(&ofd)) {
             for (int i = 0; i < ofd.Filenames.Count(); i++)
-                MainForm->OpenFile(ofd.Filenames[i]);
+                MainForm->OpenFile(ofd.Filenames[i], true);
         }
     }
     static void Action_SaveResource() {
@@ -735,9 +735,10 @@ struct HatchStudioForm : Form {
         menuFile->EditItem(menuIndex_SaveAllFile, "Save All", Action_SaveAllResources, SHORTCUT_SAVE_ALL, MainForm->Editors.Count() > 0);
         menuFile->EditItem(menuIndex_CloseAllFiles, "Close All", Action_CloseAllResources, SHORTCUT_CLOSE_ALL, MainForm->Editors.Count() > 0);
 
-        if (CurrentProject != NULL) {
+        int numEditors = MainForm->Editors.Count();
+        if (numEditors > 0) {
             int index = MainForm->MainTabControl->SelectedIndex;
-            if (index >= 0 && index < MainForm->Editors.Count()) {
+            if (index >= 0 && index < numEditors) {
                 String* title = &Editors[index]->Title;
                 if (title->Length > 0) {
                     Strings::ToCString(currentFilename, title);
@@ -864,7 +865,7 @@ struct HatchStudioForm : Form {
         ::GameLinker::Load(CurrentProjectFolderPath);
 
         for (int i = 0; i < CurrentProject->LastOpenFiles.Count(); i++) {
-            OpenFile(CurrentProject->LastOpenFiles[i]);
+            OpenFile(CurrentProject->LastOpenFiles[i], false);
         }
 
         ReflectProjectNameChange();
@@ -974,29 +975,35 @@ struct HatchStudioForm : Form {
 
         AddEditor(editor);
     }
-    bool OpenFile(const char* filepath) {
-        char resourceFolder[1024];
-        sprintf(resourceFolder, "%s/Resources", CurrentProjectFolderPath);
+    bool OpenFile(const char* filepath, bool showWarning) {
+        if (CurrentProjectFolderPath != NULL && showWarning) {
+            char resourceFolder[1024];
+            sprintf(resourceFolder, "%s/Resources", CurrentProjectFolderPath);
 
-        size_t parentPathLen = strlen(resourceFolder);
-        if (strncmp(filepath, resourceFolder, parentPathLen) != 0 || filepath[parentPathLen] != '/') {
-            // TODO: Make this a UI::Form dialog
-            const SDL_MessageBoxButtonData buttons[] = {
-                { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 0, "OK" },
-            };
-            const SDL_MessageBoxData messageboxdata = {
-                SDL_MESSAGEBOX_INFORMATION, UI::Graphics::Renderer::Window,
-                "Non-Project Resource",
-                "Resource must be in project's Resource folder.",
-                SDL_arraysize(buttons), buttons, NULL
-            };
+            size_t parentPathLen = strlen(resourceFolder);
+            if (strncmp(filepath, resourceFolder, parentPathLen) != 0 || filepath[parentPathLen] != '/') {
+                // TODO: Make this a UI::Form dialog
+                const SDL_MessageBoxButtonData buttons[] = {
+                    { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 0, "Load Anyway" },
+                    { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Cancel" },
+                };
+                const SDL_MessageBoxData messageboxdata = {
+                    SDL_MESSAGEBOX_WARNING, UI::Graphics::Renderer::Window,
+                    "Non-Project Resource",
+                    "Resource is not in the current project's Resource folder.",
+                    SDL_arraysize(buttons), buttons, NULL
+                };
 
-            int buttonid;
-            if (SDL_ShowMessageBox(&messageboxdata, &buttonid) < 0) {
-                SDL_Log("error displaying message box");
-                return false;
+                int buttonid;
+                if (SDL_ShowMessageBox(&messageboxdata, &buttonid) < 0) {
+                    SDL_Log("error displaying message box");
+                    return true;
+                }
+
+                if (buttonid == 1) {
+                    return false;
+                }
             }
-            return false;
         }
 
         return OpenEditorForFile(filepath);
