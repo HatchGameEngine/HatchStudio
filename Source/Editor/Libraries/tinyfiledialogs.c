@@ -3942,6 +3942,17 @@ int tfd_kdialogPresent(void)
 }
 
 
+static int kdePlasmaVersion(void)
+{
+        const char *kdeSessionVersion = getenv("KDE_SESSION_VERSION");
+        if (kdeSessionVersion == NULL)
+        {
+                return 3;
+        }
+        return atoi(kdeSessionVersion);
+}
+
+
 static int osx9orBetter(void)
 {
         static int lOsx9orBetter = -1 ;
@@ -6027,16 +6038,35 @@ char * tinyfd_saveFileDialog(
                 if ( aNumOfFilterPatterns > 0 )
                 {
                         strcat(lDialogString , " \"" ) ;
-						strcat( lDialogString , aFilterPatterns[0] ) ;
-                        for ( i = 1 ; i < aNumOfFilterPatterns ; i ++ )
+                        if (kdePlasmaVersion() >= 5)
                         {
-							strcat( lDialogString , " " ) ;
-							strcat( lDialogString , aFilterPatterns[i] ) ;
+                                if ( aNumOfFilterPatterns == 1 && aSingleFilterDescription && strlen(aSingleFilterDescription) )
+                                {
+                                        strcat( lDialogString , aSingleFilterDescription ) ;
+                                }
+                                else
+                                {
+                                        strcat( lDialogString , aFilterPatterns[0] ) ;
+                                        for ( i = 1 ; i < aNumOfFilterPatterns ; i ++ )
+                                        {
+                                                strcat( lDialogString , ";;" ) ;
+                                                strcat( lDialogString , aFilterPatterns[i] ) ;
+                                        }
+                                }
                         }
-                        if ( aSingleFilterDescription && strlen(aSingleFilterDescription) )
+                        else
                         {
-                                strcat( lDialogString , " | " ) ;
-                                strcat( lDialogString , aSingleFilterDescription ) ;
+                                strcat( lDialogString , aFilterPatterns[0] ) ;
+                                for ( i = 1 ; i < aNumOfFilterPatterns ; i ++ )
+                                {
+                                        strcat( lDialogString , " " ) ;
+                                        strcat( lDialogString , aFilterPatterns[i] ) ;
+                                }
+                                if ( aSingleFilterDescription && strlen(aSingleFilterDescription) )
+                                {
+                                        strcat( lDialogString , " | " ) ;
+                                        strcat( lDialogString , aSingleFilterDescription ) ;
+                                }
                         }
                         strcat( lDialogString , "\"" ) ;
                 }
@@ -6538,16 +6568,35 @@ char * tinyfd_openFileDialog(
                 if ( aNumOfFilterPatterns > 0 )
                 {
                         strcat(lDialogString , " \"" ) ;
-						strcat( lDialogString , aFilterPatterns[0] ) ;
-                        for ( i = 1 ; i < aNumOfFilterPatterns ; i ++ )
+                        if (kdePlasmaVersion() >= 5)
                         {
-							strcat( lDialogString , " " ) ;
-							strcat( lDialogString , aFilterPatterns[i] ) ;
+                                if ( aNumOfFilterPatterns == 1 && aSingleFilterDescription && strlen(aSingleFilterDescription) )
+                                {
+                                        strcat( lDialogString , aSingleFilterDescription ) ;
+                                }
+                                else
+                                {
+                                        strcat( lDialogString , aFilterPatterns[0] ) ;
+                                        for ( i = 1 ; i < aNumOfFilterPatterns ; i ++ )
+                                        {
+                                                strcat( lDialogString , ";;" ) ;
+                                                strcat( lDialogString , aFilterPatterns[i] ) ;
+                                        }
+                                }
                         }
-                        if ( aSingleFilterDescription && strlen(aSingleFilterDescription) )
+                        else
                         {
-                                strcat( lDialogString , " | " ) ;
-                                strcat( lDialogString , aSingleFilterDescription ) ;
+                                strcat( lDialogString , aFilterPatterns[0] ) ;
+                                for ( i = 1 ; i < aNumOfFilterPatterns ; i ++ )
+                                {
+                                        strcat( lDialogString , " " ) ;
+                                        strcat( lDialogString , aFilterPatterns[i] ) ;
+                                }
+                                if ( aSingleFilterDescription && strlen(aSingleFilterDescription) )
+                                {
+                                        strcat( lDialogString , " | " ) ;
+                                        strcat( lDialogString , aSingleFilterDescription ) ;
+                                }
                         }
                         strcat( lDialogString , "\"" ) ;
                 }
