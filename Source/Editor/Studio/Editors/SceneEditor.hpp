@@ -1799,7 +1799,13 @@ struct SceneEditor : Studio::ResourceEditor {
             listViewEntityList->Items.Clear();
 
             for (int i = 0; i < Editor->EntityCount; i++) {
-                snprintf(stringBuffer, 255, "%d: %s", i, Editor->LinkedStage->Classes[Editor->EntitySlots[i].ClassID]->Name);
+                int classID = Editor->EntitySlots[i].ClassID;
+                if (classID != -1) {
+                    snprintf(stringBuffer, 255, "%d: %s", i, Editor->LinkedStage->Classes[classID]->Name);
+                }
+                else {
+                    snprintf(stringBuffer, 255, "%d: Unknown", i);
+                }
                 listViewEntityList->Items.Add(new ListViewItem(stringBuffer));
             }
 
