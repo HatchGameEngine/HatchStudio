@@ -5,6 +5,7 @@
 #include <UI/Components/Collections.hpp>
 
 struct Stream;
+class StageTileset;
 
 namespace Studio {
     namespace Textures {
@@ -153,6 +154,7 @@ namespace Graphics {
 
     extern int DrawCollision;
 
+    extern StageTileset* Tileset;
     extern SDL_Texture* TileImageData;
     extern SDL_Texture** TileCollisionImageData;
 

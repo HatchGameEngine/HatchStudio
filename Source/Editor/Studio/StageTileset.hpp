@@ -54,7 +54,7 @@ struct StageTileset {
     void ClearCollisionData(int start, int end);
     void SetTileCount(int newTileCount);
 
-    bool Load(CString filename);
+    bool Load(CString filename, ArrayList<SavedStamp*>* stampsList = NULL);
     bool Import(List<char*>& filenames, ArrayList<SavedStamp*>* stampsList = NULL);
     bool Import(CString filename, ArrayList<SavedStamp*>* stampsList = NULL);
     bool Save(CString filename);

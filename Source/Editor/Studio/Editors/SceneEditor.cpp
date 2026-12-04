@@ -998,7 +998,7 @@ bool SceneEditor::PromptImportTileset() {
     // ofd.InitialDirectory = ProjectDirectory;
     ofd.FilterPatterns.Add("*.gif");
     ofd.FilterPatterns.Add("*.png");
-    ofd.FilterPatterns.Add("*.htil");
+    // ofd.FilterPatterns.Add("*.htil");
     ofd.Multiselect = true;
 
     if (UI::SystemDialog::OpenFile(&ofd)) {
@@ -1011,7 +1011,28 @@ bool SceneEditor::PromptImportTileset() {
 }
 
 bool SceneEditor::TilesetImport(List<char*>& filenames) {
-    if (LinkedStage->Tileset.Import(filenames, &Stamps)) {
+    // Open the tileset image directly
+    if (filenames.Count() == 1) {
+        if (!LinkedStage->Tileset.Load(filenames[0], &Stamps)) {
+            return false;
+        }
+    }
+    // Import all of them as a single tileset
+    else if (!LinkedStage->Tileset.Import(filenames, &Stamps)) {
+        return false;
+    }
+
+    LinkedStage->Tileset.TileCount = LinkedStage->Tileset.ImageTileCount;
+
+    // Update tileSelector
+    tileSelector->ResizeChildren();
+
+    StampCollectionUpdateUI();
+
+    return true;
+}
+bool SceneEditor::TilesetOpen(CString filename) {
+    if (LinkedStage->Tileset.Load(filename, &Stamps)) {
         LinkedStage->Tileset.TileCount = LinkedStage->Tileset.ImageTileCount;
 
         // Update tileSelector
@@ -1023,11 +1044,6 @@ bool SceneEditor::TilesetImport(List<char*>& filenames) {
     }
 
     return false;
-}
-bool SceneEditor::TilesetOpen(CString filename) {
-    List<char*> filenames;
-    filenames.Add((char*)filename);
-    return TilesetImport(filenames);
 }
 bool SceneEditor::TilesetSave(CString filename) {
     return LinkedStage->Tileset.Save(filename);
@@ -1806,6 +1822,7 @@ void SceneEditor::LinkScene() {
 	Scene::Layers = this->Layers;
 
 	if (this->LinkedStage) {
+		Graphics::Tileset = &this->LinkedStage->Tileset;
 		Graphics::TileImageData = this->LinkedStage->Tileset.TileImageTexture;
 		Graphics::TileCollisionImageData = this->LinkedStage->Tileset.TileCollisionTextures;
 	}
