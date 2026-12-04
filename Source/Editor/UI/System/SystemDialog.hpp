@@ -7,6 +7,7 @@ namespace UI {
         struct FileData {
             const char* Title = NULL;
             const char* InitialDirectory = NULL;
+            const char *Description = NULL;
             List<const char*> FilterPatterns;
         };
         struct OpenFileData : FileData {

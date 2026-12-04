@@ -51,7 +51,7 @@ namespace UI {
             const char* result = tinyfd_openFileDialog(
                 openFileData->Title, openFileData->InitialDirectory,
                 openFileData->FilterPatterns.Count(), openFileData->FilterPatterns.Items,
-                NULL, openFileData->Multiselect);
+                openFileData->Description, openFileData->Multiselect);
 
             if (result) {
                 SplitString(openFileData->Filenames, result, '|');
@@ -72,7 +72,7 @@ namespace UI {
             saveFileData->Filename = tinyfd_saveFileDialog(
                 saveFileData->Title, saveFileData->InitialDirectory,
                 saveFileData->FilterPatterns.Count(), saveFileData->FilterPatterns.Items,
-                NULL);
+                saveFileData->Description);
 
             if (saveFileData->Filename) {
                 UI::Filesystem::Paths::SanitizePath((char*)saveFileData->Filename);

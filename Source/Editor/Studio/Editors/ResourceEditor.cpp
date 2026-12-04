@@ -80,6 +80,7 @@ namespace Studio {
 
         UI::SystemDialog::SaveFileData sfd;
         sfd.Title = "Select a destination for the file...";
+        sfd.Description = "File";
         sfd.InitialDirectory = filePath;
         sfd.FilterPatterns.Add(filter);
 
