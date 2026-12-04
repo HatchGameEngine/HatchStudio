@@ -74,28 +74,28 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(IncludePath);</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
     <LibraryPath>$(SolutionDir)..\..\lib\msvc\x86;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(IncludePath);</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
     <LibraryPath>$(SolutionDir)..\..\lib\msvc\x86;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(IncludePath);</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
     <LibraryPath>$(SolutionDir)..\..\lib\msvc\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(IncludePath);</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
     <LibraryPath>$(SolutionDir)..\..\lib\msvc\x64;$(LibraryPath)</LibraryPath>
@@ -165,106 +165,104 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\Include\Hatch\Libraries\miniz.c" />
-    <ClCompile Include="..\..\..\Source\Editor\Libraries\clip.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Libraries\clip_win.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Libraries\image.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Libraries\tinyfiledialogs.c" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Editors\ResourceEditor.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Editors\SceneEditor.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Editors\TileCollisionEditor.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Subcontrols\TileCollisionEditorPanel.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Subcontrols\TileDrawingWidget.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Subcontrols\TileSelector.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Hashing\MD5.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Hashing\Murmur.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\ImageFormats\GIF.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Impl.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\IO\FileStream.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\IO\MemoryStream.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\IO\ResourceStream.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\IO\Stream.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\Memory.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Studio\StageTileset.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\Button.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\ComboBox.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\Container.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\Control.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\DialogBox.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\DropDown.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\Form.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\Label.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\ListView.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\MenuBar.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\NumericUpDownBox.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\PropertyGrid.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\RadialKnob.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\ScrollBar.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\ShowHideTabControl.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\SplitContainer.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\TabControls.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\Textbox.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\ToolStrip.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Controls\ToolTip.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Filesystem\Paths.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Graphics\Font.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Graphics\Renderer.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\System\Application.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\System\Clipboard.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\System\Diagnostics.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\System\Menu.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\System\SystemDialog.cpp" />
-    <ClCompile Include="..\..\..\Source\Hatch\Math.cpp" />
-    <ClCompile Include="..\..\..\Source\Hatch\Resources.cpp" />
-    <ClCompile Include="..\..\..\Source\Hatch\Strings.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\Main.cpp" />
-    <ClCompile Include="..\..\..\Source\Editor\UI\Platforms\Win32.cpp" />
+    <ClCompile Include="..\..\..\Include\Libraries\miniz.c" />
+    <ClCompile Include="..\..\..\Source\Libraries\clip.cpp" />
+    <ClCompile Include="..\..\..\Source\Libraries\clip_win.cpp" />
+    <ClCompile Include="..\..\..\Source\Libraries\image.cpp" />
+    <ClCompile Include="..\..\..\Source\Libraries\tinyfiledialogs.c" />
+    <ClCompile Include="..\..\..\Source\Studio\Editors\ResourceEditor.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\Editors\SceneEditor.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\Editors\TileCollisionEditor.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\Subcontrols\TileCollisionEditorPanel.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\Subcontrols\TileDrawingWidget.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\Subcontrols\TileSelector.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\Hashing\MD5.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\Hashing\Murmur.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\ImageFormats\GIF.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\Impl.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\IO\FileStream.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\IO\MemoryStream.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\IO\ResourceStream.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\IO\Stream.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\Memory.cpp" />
+    <ClCompile Include="..\..\..\Source\Studio\StageTileset.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\Button.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\ComboBox.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\Container.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\Control.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\DialogBox.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\DropDown.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\Form.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\Label.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\ListView.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\MenuBar.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\NumericUpDownBox.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\PropertyGrid.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\RadialKnob.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\ScrollBar.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\ShowHideTabControl.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\SplitContainer.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\TabControls.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\Textbox.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\ToolStrip.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Controls\ToolTip.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Filesystem\Paths.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Graphics\Font.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Graphics\Renderer.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\System\Application.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\System\Clipboard.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\System\Diagnostics.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\System\Menu.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\System\SystemDialog.cpp" />
+    <ClCompile Include="..\..\..\Source\Math.cpp" />
+    <ClCompile Include="..\..\..\Source\Resources.cpp" />
+    <ClCompile Include="..\..\..\Source\Strings.cpp" />
+    <ClCompile Include="..\..\..\Source\Main.cpp" />
+    <ClCompile Include="..\..\..\Source\UI\Platforms\Win32.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\Include\Hatch\Libraries\ini.h" />
-    <ClInclude Include="..\..\..\Include\Hatch\Libraries\miniz.h" />
-    <ClInclude Include="..\..\..\Include\Hatch\Libraries\stb_truetype.h" />
-    <ClInclude Include="..\..\..\Source\Editor\Libraries\stb_image.h" />
-    <ClInclude Include="..\..\..\Source\Editor\Libraries\stb_image_write.h" />
-    <ClInclude Include="..\..\..\Source\Editor\Libraries\tinyfiledialogs.h" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\Editors\ResourceEditor.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\Editors\SceneEditor.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\Editors\TileCollisionEditor.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\Subcontrols\TileCollisionEditorPanel.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\Subcontrols\TileDrawingWidget.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\Subcontrols\TileSelector.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\Enums.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\Impl.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\StageTileset.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\Studio\Structs.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Components\Collections.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\Button.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\ComboBox.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\Container.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\Control.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\DialogBox.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\DropDown.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\Form.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\Label.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\ListView.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\NumericUpDownBox.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\PropertyGrid.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\RadialKnob.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\ScrollBar.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\ShowHideTabControl.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\SplitContainer.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\TabControls.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\Textbox.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\ToolStrip.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Controls\ToolTip.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Filesystem\Paths.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Graphics\Font.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\Graphics\Renderer.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\System\Application.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\System\Clipboard.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\System\Diagnostics.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\System\Menu.hpp" />
-    <ClInclude Include="..\..\..\Source\Editor\UI\System\SystemDialog.hpp" />
+    <ClInclude Include="..\..\..\Include\Libraries\miniz.h" />
+    <ClInclude Include="..\..\..\Include\Libraries\stb_truetype.h" />
+    <ClInclude Include="..\..\..\Source\Libraries\stb_image.h" />
+    <ClInclude Include="..\..\..\Source\Libraries\tinyfiledialogs.h" />
+    <ClInclude Include="..\..\..\Source\Studio\Editors\ResourceEditor.hpp" />
+    <ClInclude Include="..\..\..\Source\Studio\Editors\SceneEditor.hpp" />
+    <ClInclude Include="..\..\..\Source\Studio\Editors\TileCollisionEditor.hpp" />
+    <ClInclude Include="..\..\..\Source\Studio\Subcontrols\TileCollisionEditorPanel.hpp" />
+    <ClInclude Include="..\..\..\Source\Studio\Subcontrols\TileDrawingWidget.hpp" />
+    <ClInclude Include="..\..\..\Source\Studio\Subcontrols\TileSelector.hpp" />
+    <ClInclude Include="..\..\..\Source\Studio\Enums.hpp" />
+    <ClInclude Include="..\..\..\Source\Studio\Impl.hpp" />
+    <ClInclude Include="..\..\..\Source\Studio\StageTileset.hpp" />
+    <ClInclude Include="..\..\..\Source\Studio\Structs.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Components\Collections.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\Button.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\ComboBox.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\Container.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\Control.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\DialogBox.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\DropDown.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\Form.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\Label.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\ListView.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\NumericUpDownBox.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\PropertyGrid.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\RadialKnob.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\ScrollBar.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\ShowHideTabControl.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\SplitContainer.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\TabControls.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\Textbox.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\ToolStrip.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Controls\ToolTip.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Filesystem\Paths.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Graphics\Font.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\Graphics\Renderer.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\System\Application.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\System\Clipboard.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\System\Diagnostics.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\System\Menu.hpp" />
+    <ClInclude Include="..\..\..\Source\UI\System\SystemDialog.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
