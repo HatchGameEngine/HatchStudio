@@ -426,7 +426,7 @@ struct HatchStudioForm : Form {
     }
     static void Action_OpenResource() {
         UI::SystemDialog::OpenFileData ofd;
-        ofd.Title = "Open a Resource from the current project...";
+        ofd.Title = "Open a Resource...";
         ofd.Description = "Hatch-compatible scene file (*.hscn, *.bin (RSDKv5))";
         // ofd.InitialDirectory = MainForm->CurrentProjectFilePath; + "Scene.hscn"
         ofd.FilterPatterns.Add("*.hscn");
