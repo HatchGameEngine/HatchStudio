@@ -2780,13 +2780,8 @@ struct SceneEditor : Studio::ResourceEditor {
                 break;
             case SDL_BUTTON(SDL_BUTTON_MIDDLE):
                 if (SDL_CaptureMouse(SDL_TRUE) < 0) {
-                    fprintf(stderr, "SDL_CaptureMouse failed: %s\n", SDL_GetError());
-                    break;
+                    SDL_SetRelativeMouseMode(SDL_TRUE);
                 }
-                /*if (SDL_SetRelativeMouseMode(SDL_TRUE) < 0) {
-                    fprintf(stderr, "SDL_SetRelativeMouseMode failed: %s\n", SDL_GetError());
-                    break;
-                }*/
 
                 MouseCaptured = this;
                 SDL_SetCursor(SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_SIZEALL));
@@ -2906,8 +2901,14 @@ struct SceneEditor : Studio::ResourceEditor {
             }
             else if (ClickDragType == CLICKDRAG_VIEW_PAN) {
                 MouseCaptured = NULL;
-                SDL_CaptureMouse(SDL_FALSE);
-                SDL_SetRelativeMouseMode(SDL_FALSE);
+
+                if (SDL_GetRelativeMouseMode() == SDL_TRUE) {
+                    SDL_SetRelativeMouseMode(SDL_FALSE);
+                }
+                else {
+                    SDL_CaptureMouse(SDL_FALSE);
+                }
+
                 SDL_SetCursor(SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_ARROW));
 
                 // Return mouse back to position

@@ -707,19 +707,12 @@ public:
         CursorToSet = cursor;
     }
     bool CaptureMouse() {
-        if (SDL_CaptureMouse(SDL_TRUE) < 0) {
-            fprintf(stderr, "SDL_CaptureMouse failed: %s\n", SDL_GetError());
-            return false;
-        }
-
+        SDL_CaptureMouse(SDL_TRUE);
         MouseCaptured = this;
         return true;
     }
     void UncaptureMouse() {
-        if (SDL_CaptureMouse(SDL_FALSE) < 0) {
-            fprintf(stderr, "SDL_CaptureMouse failed: %s\n", SDL_GetError());
-        }
-
+        SDL_CaptureMouse(SDL_FALSE);
         MouseCaptured = NULL;
     }
 
