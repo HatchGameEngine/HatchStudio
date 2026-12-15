@@ -270,6 +270,22 @@
     <ClInclude Include="..\..\..\Source\Editor\UI\System\Menu.hpp" />
     <ClInclude Include="..\..\..\Source\Editor\UI\System\SystemDialog.hpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="HatchStudio.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="HatchStudio.ico" />
+  </ItemGroup>
+  <PropertyGroup>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <PostBuildEvent>
+      <Command>xcopy /E /I /Y /Q "$(SolutionDir)..\..\Resources_Editor" "$(OutDir)Resources_Editor"</Command>
+      <Message>Copying Resources_Editor next to HatchStudio.exe</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
