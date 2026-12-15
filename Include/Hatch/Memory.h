@@ -32,6 +32,8 @@ namespace Memory {
     void  CleanupReferences(int pool);
     void  Dispose();
     void  PassReference(void** newReference, void** oldReference, int pool);
+    void  ForgetReference(void** reference, int pool);
+    void  ForgetStringReference(void** reference);
 
     template <typename M>
     M*    Alloc(M** mem, size_t size, int pool, bool clearMem) {

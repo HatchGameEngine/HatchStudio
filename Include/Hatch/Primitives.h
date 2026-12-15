@@ -165,11 +165,23 @@ struct Hitbox {
     }
 };
 
+#ifdef HATCHSTUDIO_STRING_REFERENCES
+namespace Memory {
+    void ForgetStringReference(void** reference);
+}
+#endif
+
 struct String {
     Sint16* Text;
     Uint16  Length;
     Uint16  Capacity;
     Uint8   Encoding;
+
+#ifdef HATCHSTUDIO_STRING_REFERENCES
+    ~String() {
+        Memory::ForgetStringReference((void**)&Text);
+    }
+#endif
 };
 
 enum StringEncoding : Uint8 {

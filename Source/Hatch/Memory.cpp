@@ -304,6 +304,17 @@ namespace Memory {
         }
     }
 
+    void  ForgetReference(void** reference, int pool) {
+        MemoryPool* memPool = &MemoryPools[pool];
+        for (Uint32 r = 0; r < memPool->ReferenceCount; r++) {
+            if (memPool->ReferenceList[r] == reference)
+                memPool->ReferenceList[r] = NULL;
+        }
+    }
+    void  ForgetStringReference(void** reference) {
+        ForgetReference(reference, MEMPOOL_STRING);
+    }
+
     void  PassReference(void** newReference, void** oldReference, int pool) {
         const int MAX_REFERENCE_COUNT = 0x1000;
 

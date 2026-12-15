@@ -137,8 +137,9 @@ Uint32  Stream::ReadCompressed(void* out) {
     Uint32 compressed_size = ReadUInt32() - 4;
     Uint32 uncompressed_size = ReadUInt32SE();
 
-    void* buffer = NULL;
-    Memory::Alloc(&buffer, compressed_size, Memory::MEMPOOL_TEMP, false);
+    void* buffer = malloc(compressed_size);
+    if (!buffer)
+        return 0;
     ReadBytes(buffer, compressed_size);
 
     z_stream infstream;
@@ -158,14 +159,17 @@ Uint32  Stream::ReadCompressed(void* out) {
     inflate(&infstream, Z_NO_FLUSH);
     inflateEnd(&infstream);
 
+    free(buffer);
+
     return uncompressed_size;
 }
 Uint32  Stream::ReadCompressed(void* out, size_t outSz) {
     Uint32 compressed_size = ReadUInt32() - 4;
     Uint32 uncompressed_size = ReadUInt32SE();
 
-    void* buffer = NULL;
-    Memory::Alloc(&buffer, compressed_size, Memory::MEMPOOL_TEMP, false);
+    void* buffer = malloc(compressed_size);
+    if (!buffer)
+        return 0;
     ReadBytes(buffer, compressed_size);
 
     z_stream infstream;
@@ -184,14 +188,15 @@ Uint32  Stream::ReadCompressed(void* out, size_t outSz) {
     inflateInit(&infstream);
     inflate(&infstream, Z_NO_FLUSH);
     inflateEnd(&infstream);
-    
-    buffer = NULL; // Mark buffer for garbage collection
+
+    free(buffer);
 
     return uncompressed_size;
 }
 Uint32  Stream::ReadCompressedRaw(void* dst, size_t dstSz, size_t srcSz) {
-    void* buffer = NULL;
-    Memory::Alloc(&buffer, srcSz, Memory::MEMPOOL_TEMP, false);
+    void* buffer = malloc(srcSz);
+    if (!buffer)
+        return 0;
     ReadBytes(buffer, srcSz);
 
     z_stream infstream;
@@ -211,7 +216,7 @@ Uint32  Stream::ReadCompressedRaw(void* dst, size_t dstSz, size_t srcSz) {
     inflate(&infstream, Z_NO_FLUSH);
     inflateEnd(&infstream);
 
-    buffer = NULL; // Mark buffer for garbage collection
+    free(buffer);
 
     return (Uint32)dstSz;
 }
@@ -272,8 +277,10 @@ Uint32  Stream::WriteCompressed(void* data, size_t size) {
     Uint32 compressed_size;
     Uint32 uncompressed_size = (Uint32)size;
 
-    void* buffer = NULL;
-    Memory::Alloc(&buffer, uncompressed_size, Memory::MEMPOOL_TEMP, false);
+    uLong bufferSize = compressBound(uncompressed_size);
+    void* buffer = malloc(bufferSize);
+    if (!buffer)
+        return 0;
 
     z_stream defstream;
     defstream.zalloc = Z_NULL;
@@ -286,12 +293,10 @@ Uint32  Stream::WriteCompressed(void* data, size_t size) {
 
     // output data
     defstream.next_out = (Bytef*)buffer;
-    defstream.avail_out = uncompressed_size;
+    defstream.avail_out = (uInt)bufferSize;
 
-    int res;
     deflateInit(&defstream, Z_BEST_COMPRESSION);
-    res = deflate(&defstream, Z_NO_FLUSH);
-    res = deflate(&defstream, Z_FINISH);
+    deflate(&defstream, Z_FINISH);
     deflateEnd(&defstream);
 
     compressed_size = (Uint32)defstream.total_out;
@@ -299,19 +304,21 @@ Uint32  Stream::WriteCompressed(void* data, size_t size) {
     WriteUInt32(compressed_size + 4); // compressed_size
     WriteUInt32SE(uncompressed_size); // uncompressed_size
     WriteBytes(buffer, compressed_size);
-    buffer = NULL; // Mark buffer for garbage collection
+    free(buffer);
 
     return compressed_size;
 }
 
 void    Stream::CopyTo(Stream* dest) {
     size_t length = Length() - Position();
-    void*  memory = NULL;
-    Memory::Alloc(&memory, length, Memory::MEMPOOL_TEMP, false);
+    void*  memory = malloc(length);
+    if (!memory)
+        return;
 
     // Seek(0);
     ReadBytes(memory, length);
     dest->WriteBytes(memory, length);
+    free(memory);
     // dest->Seek(0);
 }
 

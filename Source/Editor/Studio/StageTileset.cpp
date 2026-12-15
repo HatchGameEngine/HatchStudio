@@ -527,6 +527,11 @@ bool StageTileset::LoadTileset_RSDK(CString filename) {
             Studio::Textures::CreateTextureFromData(&TileImageTexture, tileImageData, image.Palette, dstColumnCount << 4, dstColumnCount << 4);
         else
             Studio::Textures::UpdateTextureFromData(&TileImageTexture, tileImageData, image.Palette, dstColumnCount << 4, dstColumnCount << 4);
+
+        free(tileImageData);
+
+        Memory::ForgetReference((void**)&image.Data, Memory::MEMPOOL_STAGE);
+        Memory::ForgetReference((void**)&image.Palette, Memory::MEMPOOL_STAGE);
     }
     else {
         return false;

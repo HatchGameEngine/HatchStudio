@@ -12,11 +12,11 @@ namespace Memory {
     bool  Init() {
         ZERO_OUT(MemoryPools);
 
-        MemoryPools[MEMPOOL_STAGE].BlocksDataSize  = 0xA00000;
+        MemoryPools[MEMPOOL_STAGE].BlocksDataSize  = 0x8000000;
         MemoryPools[MEMPOOL_MUSIC].BlocksDataSize = 0x8; // 00000;
         MemoryPools[MEMPOOL_SOUND].BlocksDataSize = 0x2; // 00000;
         MemoryPools[MEMPOOL_STRING].BlocksDataSize = 0x4000 * 0x100; // 00;
-        MemoryPools[MEMPOOL_TEMP].BlocksDataSize   = 0x800000;
+        MemoryPools[MEMPOOL_TEMP].BlocksDataSize   = 0x2000000;
         MemoryPools[MEMPOOL_VIEWS].BlocksDataSize = 0x8; // 00000;
 
         auto memPool = &MemoryPools[0];
@@ -275,6 +275,16 @@ namespace Memory {
             memPool->ReferenceList[v] = NULL;
             memPool->PointerList[v] = NULL;
         }
+    }
+    void  ForgetReference(void** reference, int pool) {
+        MemoryPool* memPool = &MemoryPools[pool];
+        for (Uint32 r = 0; r < memPool->ReferenceCount; r++) {
+            if (memPool->ReferenceList[r] == reference)
+                memPool->ReferenceList[r] = NULL;
+        }
+    }
+    void  ForgetStringReference(void** reference) {
+        ForgetReference(reference, MEMPOOL_STRING);
     }
     void  Dispose() {
         auto memPool = &MemoryPools[0];

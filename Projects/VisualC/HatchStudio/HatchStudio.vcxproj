@@ -105,7 +105,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;_WINDOWS;_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;USE_NATIVE_MENU;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;_WINDOWS;_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;USE_NATIVE_MENU;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -122,7 +122,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;_WINDOWS;WIN32;_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;USE_NATIVE_MENU;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;_WINDOWS;WIN32;_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;USE_NATIVE_MENU;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -139,7 +139,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;_DEBUG;_CONSOLE;USE_NATIVE_MENU;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;_DEBUG;_CONSOLE;USE_NATIVE_MENU;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -156,7 +156,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;NDEBUG;_CONSOLE;USE_NATIVE_MENU;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;NDEBUG;_CONSOLE;USE_NATIVE_MENU;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
