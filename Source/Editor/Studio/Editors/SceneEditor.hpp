@@ -756,15 +756,13 @@ struct SceneEditor : Studio::ResourceEditor {
                     SDL_Rect buffer;
                     ClipStart(&buffer, &Bounds);
 
-                    const int columnMask = 63;
-                    const int columnCount = 64;
-                    const int columnBitshift = 6;
+                    int sheetCols = Editor->LinkedStage->Tileset.WidthInTiles;
 
                     for (int t = 0; t < CurrentStamp->Width * CurrentStamp->Height; t++) {
                         Tile* tile = &CurrentStamp->Data[t];
                         int tX = (t % CurrentStamp->Width) * TILE_SIZE;
                         int tY = (t / CurrentStamp->Width) * TILE_SIZE;
-                        SDL_Rect src = { (tile->ID & columnMask) << 4, (tile->ID >> columnBitshift) << 4, TILE_SIZE, TILE_SIZE };
+                        SDL_Rect src = { (tile->ID % sheetCols) * TILE_SIZE, (tile->ID / sheetCols) * TILE_SIZE, TILE_SIZE, TILE_SIZE };
                         SDL_Rect dst = {
                             Bounds.x + tX + (Bounds.w - CurrentStamp->Width * TILE_SIZE) / 2,
                             Bounds.y + tY + (Bounds.h - CurrentStamp->Height * TILE_SIZE) / 2, TILE_SIZE, TILE_SIZE };

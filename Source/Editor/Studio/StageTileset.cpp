@@ -44,8 +44,7 @@ StageTileset::~StageTileset() {
         if (TileCollisionTextures[p]) SDL_DestroyTexture(TileCollisionTextures[p]);
     }
 
-    if (TileImagePixelData)
-        free(TileImagePixelData);
+    free(TileImagePixelData);
 }
 
 void StageTileset::ClearCollisionData(int start, int end) {
@@ -74,7 +73,9 @@ void StageTileset::SetTileCount(int newTileCount) {
 }
 
 // Simply loads an image from the given filename.
-bool StageTileset::Load(CString filename) {
+bool StageTileset::Load(CString filename, ArrayList<SavedStamp*>* stampsList) {
+    int maxTileCount = TILE_IDENT_MASK + 1;
+
     int tileset_w = 1;
     int tileset_h = 1;
     int tileset_comp;
@@ -86,13 +87,13 @@ bool StageTileset::Load(CString filename) {
     }
 
     // Temporary until HatchStudio supports other tile sizes.
-    if (tileset_w % 16 != 0 || tileset_h % 16 != 0) {
-        Diagnostics::SetError("Image \"%s\" dimensions must be a power of 16.", filename);
+    if (tileset_w % TILE_SIZE != 0 || tileset_h % TILE_SIZE != 0) {
+        Diagnostics::SetError("Image \"%s\" dimensions must be divisible by %d.", filename, TILE_SIZE);
         return false;
     }
 
-    const int srcRowCount = tileset_h / 16;
-    const int srcColumnCount = tileset_w / 16;
+    const int srcRowCount = tileset_h / TILE_SIZE;
+    const int srcColumnCount = tileset_w / TILE_SIZE;
 
     if (srcRowCount == 0 || srcColumnCount == 0) {
         stbi_image_free(tileset_imagedata);
@@ -109,19 +110,114 @@ bool StageTileset::Load(CString filename) {
 
     stbi_image_free(tileset_imagedata);
 
+    StageTileset::TileImageHash* oldTileHashes = (StageTileset::TileImageHash*)malloc(sizeof(TileHashes));
+    if (!oldTileHashes) {
+        Diagnostics::SetError("Could not allocate space for old tileset hash data.");
+        return false;
+    }
+
+    memcpy(oldTileHashes, TileHashes, sizeof(TileHashes));
+    memset(TileHashes, 0x00, sizeof(TileHashes));
+
+    Tile* tileArray = (Tile*)malloc(srcRowCount * srcColumnCount * sizeof(Tile));
+    if (!tileArray) {
+        Diagnostics::SetError("Could not allocate space for stamp tile data.");
+        return false;
+    }
+
     ImageWidth = tileset_w;
     ImageHeight = tileset_h;
-    TileWidth = 16;
-    TileHeight = 16;
+    TileWidth = TILE_SIZE;
+    TileHeight = TILE_SIZE;
     WidthInTiles = ImageWidth / TileWidth;
     HeightInTiles = ImageHeight / TileHeight;
     ImageTileCount = WidthInTiles * HeightInTiles;
 
+    Pixel emptyTileImageData[TILE_SIZE * TILE_SIZE];
+    memset(emptyTileImageData, 0, sizeof(emptyTileImageData));
+    Uint32 emptyTileHash = Murmur_HashData(&emptyTileImageData[0], sizeof(emptyTileImageData)).A;
+
+    // for every "tile" in the file's tilesheet
+    int tile = 0;
+    for (int row = 0; row < srcRowCount; row++) {
+        for (int col = 0; col < srcColumnCount; col++) {
+            // get the hash of every pixel in the tile
+            Pixel currentTileImageData[TILE_SIZE * TILE_SIZE];
+
+            Uint32* tileSrc = &((Uint32*)tileset_imagedata)[col * TILE_SIZE + row * TILE_SIZE * srcColumnCount * TILE_SIZE];
+            for (int pxrow = 0, ySrc = 0; pxrow < TILE_SIZE; pxrow++) {
+                // Store pixel data for hashing
+                for (int xSrc = 0; xSrc < TILE_SIZE; xSrc++) {
+                    Color color = tileSrc[xSrc + ySrc];
+                    Pixel* pixel = &currentTileImageData[xSrc + pxrow * TILE_SIZE];
+
+                    *pixel = color;
+                    if (color.A == 0x00)
+                        pixel->Full = 0;
+                }
+
+                ySrc += srcColumnCount * TILE_SIZE;
+            }
+
+            // Check for empty tile image, and if so, write it as empty and go to next source tile
+            Uint32 srcHash = Murmur_HashData(&currentTileImageData[0], sizeof(currentTileImageData)).A;
+            if (srcHash == emptyTileHash) {
+                tileArray[tile] = TILE_EMPTY;
+                continue;
+            }
+
+            // Otherwise, write it as itself
+            tileArray[tile] = Tile(0);
+            tileArray[tile].PlaneA = 3;
+            tileArray[tile].PlaneB = 3;
+            tileArray[tile].ID = tile;
+
+            // Set the tile hash
+            TileHashes[tile].FLIP_NONE = srcHash;
+            tile++;
+
+            if (tile == maxTileCount) {
+                goto TotalTiles;
+            }
+        }
+    }
+
+TotalTiles:
+    if (stampsList) {
+        // Create stamp
+        char filenameBuffer[256];
+        UI::Filesystem::Paths::GetFilenameWithoutExtension(filenameBuffer, filename);
+        if (strncmp(STAMP_FILENAME_PREFIX, filenameBuffer, strlen(STAMP_FILENAME_PREFIX)) == 0) {
+            const char* title = filenameBuffer + strlen(STAMP_FILENAME_PREFIX);
+            Stamp* stamp = Stamp::FromTileArray(tileArray, srcColumnCount, srcRowCount);
+
+            SavedStamp* savedStamp = new SavedStamp();
+            Strings::FromCString(&savedStamp->Title, title, 0);
+            savedStamp->Data = stamp;
+            stampsList->Add(savedStamp);
+        }
+    }
+
     // Update tile image data
     Studio::Textures::CreateTextureFromSTBI(&TileImageTexture, (Uint8*)newTilesetImageData, tileset_w, tileset_h);
 
-    if (TileImagePixelData)
-        free(TileImagePixelData);
+    // Create the tile remapping array
+    for (int oldID = 0; oldID < 0x1000; oldID++) {
+        // Set conversion value to pass-through
+        TileRemapArray[oldID] = oldID;
+
+        // Match for any tiles from old to new,
+        // and if new tile is an old one, set the conversion value to the new ID.
+        for (int newID = 0; newID < TileCount; newID++) {
+            if (oldTileHashes[oldID].FLIP_NONE != 0 &&
+                oldTileHashes[oldID].FLIP_NONE == TileHashes[newID].FLIP_NONE) {
+                TileRemapArray[oldID] = newID;
+                break;
+            }
+        }
+    }
+
+    free(TileImagePixelData);
     TileImagePixelData = newTilesetImageData;
 
     return true;
@@ -129,8 +225,6 @@ bool StageTileset::Load(CString filename) {
 
 bool StageTileset::Import(List<char*>& filenames, ArrayList<SavedStamp*>* stampsList) {
     int maxTileCount = TILE_IDENT_MASK + 1;
-
-    const int MAX_SHEET_HEIGHT = 1024;
 
     const int dstColumnCount = 64;
     const int dstColumnMask = 63;
@@ -172,16 +266,16 @@ bool StageTileset::Import(List<char*>& filenames, ArrayList<SavedStamp*>* stamps
             return false;
         }
 
-        const int srcRowCount = tileset_h / 16;
-        const int srcColumnCount = tileset_w / 16;
+        const int srcRowCount = tileset_h / TILE_SIZE;
+        const int srcColumnCount = tileset_w / TILE_SIZE;
 
         if (srcRowCount == 0 || srcColumnCount == 0) {
             stbi_image_free(tileset_imagedata);
             continue;
         }
         // Temporary until HatchStudio supports other tile sizes.
-        else if (tileset_w % 16 != 0 || tileset_h % 16 != 0) {
-            Diagnostics::SetError("Image \"%s\" dimensions must be a power of 16.", filenames[i]);
+        else if (tileset_w % TILE_SIZE != 0 || tileset_h % TILE_SIZE != 0) {
+            Diagnostics::SetError("Image \"%s\" dimensions must be divisible by %d.", filenames[i], TILE_SIZE);
             stbi_image_free(tileset_imagedata);
             continue;
         }
@@ -284,8 +378,8 @@ bool StageTileset::Import(List<char*>& filenames, ArrayList<SavedStamp*>* stamps
 
     ImageWidth = DEFAULT_SHEET_WIDTH;
     ImageHeight = DEFAULT_SHEET_HEIGHT;
-    TileWidth = 16;
-    TileHeight = 16;
+    TileWidth = TILE_SIZE;
+    TileHeight = TILE_SIZE;
     WidthInTiles = ImageWidth / TileWidth;
     HeightInTiles = ImageHeight / TileHeight;
     ImageTileCount = tile;
@@ -310,8 +404,7 @@ bool StageTileset::Import(List<char*>& filenames, ArrayList<SavedStamp*>* stamps
     }
 
 FreeMemoryAndSucceed:
-    if (TileImagePixelData)
-        free(TileImagePixelData);
+    free(TileImagePixelData);
     TileImagePixelData = newTilesetImageData;
 
     free(oldTileHashes);

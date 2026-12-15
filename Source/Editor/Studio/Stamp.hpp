@@ -2,6 +2,7 @@
 
 #include PLATFORM_SETTINGS
 #include <Hatch/Primitives.h>
+#include <Hatch/Strings.h>
 
 struct Stamp {
     int Width;

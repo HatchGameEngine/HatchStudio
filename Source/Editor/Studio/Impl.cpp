@@ -29,6 +29,7 @@
 #include <vector>
 
 #include <Studio/Impl.hpp>
+#include <Studio/StageTileset.hpp>
 
 #include <Libraries/stb_image.h>
 
@@ -244,6 +245,8 @@ namespace Graphics {
     Vector2     DrawMinPos;
     Vector2     DrawMaxPos;
 
+    // TODO: Don't do this
+    StageTileset* Tileset;
     SDL_Texture* TileImageData;
     SDL_Texture** TileCollisionImageData;
     int DrawCollision = 0;
@@ -605,19 +608,16 @@ namespace Graphics {
     void DrawPolygon(Vector2* positions, Color color, int vertexCount, int blendFlag) { }
 
     void DrawTile(Subpixels x, Subpixels y, Tile tile) {
-        const int columnMask = 63;
-        // const int columnCount = 64;
-        const int columnBitshift = 6;
-
         if (!DrawToScreen) {
             x.Whole -= CurrentView->X;
             y.Whole -= CurrentView->Y;
         }
 
+        int sheetCols = Tileset->WidthInTiles;
+
         if (tile != TILE_EMPTY) {
-            // SDL_Rect src = { 0, tile.ID * 16, 16, 16 };
-            SDL_Rect src = { (tile.ID & columnMask) << 4, (tile.ID >> columnBitshift) << 4, 16, 16 };
-            SDL_Rect dst = { x.Whole, y.Whole, 16, 16 };
+            SDL_Rect src = { (tile.ID % sheetCols) * TILE_SIZE, (tile.ID / sheetCols) * TILE_SIZE, TILE_SIZE, TILE_SIZE };
+            SDL_Rect dst = { x.Whole, y.Whole, TILE_SIZE, TILE_SIZE };
 
             SetHighlightBounds(dst);
 
@@ -659,10 +659,10 @@ namespace Graphics {
         bool temp = DrawToScreen;
 
         DrawToScreen = false;
-        int tileStartX = CurrentView->X / 16;
-        int tileStartY = CurrentView->Y / 16;
-        int tileEndX = tileStartX + CurrentView->Width / 16 + 3;
-        int tileEndY = tileStartY + CurrentView->Height / 16 + 3;
+        int tileStartX = CurrentView->X / TILE_SIZE;
+        int tileStartY = CurrentView->Y / TILE_SIZE;
+        int tileEndX = tileStartX + CurrentView->Width / TILE_SIZE + 3;
+        int tileEndY = tileStartY + CurrentView->Height / TILE_SIZE + 3;
 
         tileStartX = M_MAX(tileStartX, 0);
         tileStartY = M_MAX(tileStartY, 0);
@@ -671,16 +671,16 @@ namespace Graphics {
 
         int tileX, tileY;
 
-        tileY = tileStartY * 16;
+        tileY = tileStartY * TILE_SIZE;
         for (int y = tileStartY; y < tileEndY; y++) {
             Tile* tile = &layer->Tiles[tileStartX + (y << layer->WidthInBits)];
-            tileX = tileStartX * 16;
+            tileX = tileStartX * TILE_SIZE;
             for (int x = tileStartX; x < tileEndX; x++) {
-                DrawTile(tileX << 16, tileY << 16, *tile);
+                DrawTile(tileX << TILE_SIZE, tileY << TILE_SIZE, *tile);
                 tile++;
-                tileX += 16;
+                tileX += TILE_SIZE;
             }
-            tileY += 16;
+            tileY += TILE_SIZE;
         }
 
         DrawToScreen = temp;
