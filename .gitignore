@@ -34,6 +34,8 @@ mono_crash.*
 [Rr]elease/
 [Rr]eleases/
 [Ww][Ii][Nn]32/
+!Include/Hatch/Platforms/Win32/
+!Source/Hatch/Platforms/Win32/
 [Aa][Rr][Mm]/
 [Aa][Rr][Mm]64/
 bld/
