@@ -24,6 +24,14 @@ struct StageTileset {
         Uint32 FLIP_NONE;
     };
 
+    enum TileFormat
+    {
+        FORMAT_UNKNOWN,
+        FORMAT_RSDK,
+        FORMAT_HCOL,
+        FORMAT_HCOL_LITE,
+    };
+
     int WidthInTiles = 0;
     int HeightInTiles = 0;
     int TileWidth = 16;
@@ -33,6 +41,8 @@ struct StageTileset {
 
     int ImageWidth = 0;
     int ImageHeight = 0;
+
+    int Format = FORMAT_UNKNOWN;
 
     SDL_Texture* TileImageTexture = NULL;
     SDL_Texture* TileCollisionTextures[2];

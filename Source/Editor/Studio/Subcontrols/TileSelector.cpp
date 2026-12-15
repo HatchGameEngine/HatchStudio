@@ -303,6 +303,7 @@ void TileSelector::Render() {
         UI::Graphics::Renderer::DrawFont(&DefaultTextLine2, Typeface, Bounds.x + Bounds.w / 2, Bounds.y + Bounds.h / 2 + (lineSz1.H + lineSz2.H) / 2, TEXT_ALIGN_CENTER | TEXT_VALIGN_MIDDLE, Color(0xFFFFFF, 0xFF));
     }
     else {
+        
         SDL_Rect buffer;
         ClipStart(&buffer, &Bounds);
 
@@ -322,24 +323,17 @@ void TileSelector::Render() {
             UI::Graphics::Renderer::DstRectAdjustment(&dst);
             if (ShowTileGraphics && Tileset->TileImageTexture != NULL) {
                 int cols = Tileset->WidthInTiles;
+                int offset = Tileset->Format == Tileset->FORMAT_HCOL ? -1 : 0;
 
-                SDL_Rect src = {
-                    (t % cols) * TileWidth,
-                    (t / cols) * TileHeight,
-                    TileWidth,
-                    TileHeight
-                };
+                SDL_Rect src = {((t + offset) % cols) * TileWidth, ((t + offset) / cols) * TileHeight, TileWidth, TileHeight};
 
                 if (src.x < Tileset->ImageWidth && src.y < Tileset->ImageHeight) {
                     SDL_RenderCopyEx(UI::Graphics::Renderer::Renderer, Tileset->TileImageTexture, &src, &dst, 0.0, NULL, SDL_FLIP_NONE);
                 }
             }
+
             if (ShowTileCollision && Tileset->TileCollisionTextures[TileCollisionPlane] != NULL) {
-                SDL_Rect src = {
-                    (t % HATCH_TILESHEET_ROWSIZE) * TileWidth,
-                    (t / HATCH_TILESHEET_ROWSIZE) * TileHeight,
-                    TileWidth,
-                    TileHeight
+                SDL_Rect src = { (t % HATCH_TILESHEET_ROWSIZE) * TileWidth, (t / HATCH_TILESHEET_ROWSIZE) * TileHeight, TileWidth, TileHeight
                 };
 
                 SDL_RenderCopyEx(UI::Graphics::Renderer::Renderer, Tileset->TileCollisionTextures[TileCollisionPlane], &src, &dst, 0.0, NULL, SDL_FLIP_NONE);

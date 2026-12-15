@@ -555,6 +555,7 @@ bool StageTileset::ReadTileConfig_RSDK(Stream* stream) {
         stream->ReadCompressed(&RSDK_temp[0][0]);
 
         TileCount = 0x400;
+        Format = FORMAT_RSDK;
         ClearCollisionData(0, TileCount);
 
         for (size_t p = 0; p < 2; p++) {
@@ -588,6 +589,7 @@ bool StageTileset::ReadTileConfig_Hatch(Stream* stream) {
         return false;
     }
 
+    Format = FORMAT_HCOL;
     ClearCollisionData(0, 0x1000);
 
     TileCount = stream->ReadUInt32();
