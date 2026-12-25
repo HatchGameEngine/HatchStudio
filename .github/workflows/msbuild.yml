@@ -1,0 +1,43 @@
+name: MSBuild
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        build_type: [Release, Debug]
+        platform: [x86, x64]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: microsoft/setup-msbuild@v3
+
+    - name: Build HatchStudio
+      run: msbuild Projects/VisualC/HatchLite.sln /target:HatchStudio /p:Configuration=${{ matrix.build_type }} /p:Platform=${{ matrix.platform }} /m
+
+    - name: Prepare build upload
+      env:
+        BUILD_PLATFORM: ${{ matrix.platform == 'x86' && 'Win32' || 'x64' }}
+      run: |
+        New-Item -ItemType Directory -Path "artifact"
+        Copy-Item -Path "Projects\VisualC\HatchStudio\Output\$env:BUILD_PLATFORM\${{ matrix.build_type }}/HatchStudio.exe" -Destination "artifact\HatchStudio.exe"
+        Copy-Item -Path "Resources_Editor\" -Destination "artifact\Resources_Editor\" -Recurse
+
+    - name: Upload build
+      uses: actions/upload-artifact@v4
+      with:
+        name: HatchStudio-Windows-${{ matrix.build_type }}-${{ matrix.platform }}-${{ github.sha }}
+        path: artifact/
+        retention-days: 7

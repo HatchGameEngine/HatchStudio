@@ -8,6 +8,8 @@
 #define CLIP_COMMON_H_INCLUDED
 #pragma once
 
+#include <cstdint>
+
 namespace clip {
 namespace details {
 

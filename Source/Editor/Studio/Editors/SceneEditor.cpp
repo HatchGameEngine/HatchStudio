@@ -1,4 +1,4 @@
-#include <SDL2/SDL.h>
+#include <SDL.h>
 
 #include PLATFORM_SETTINGS
 #include <Hatch/Primitives.h>

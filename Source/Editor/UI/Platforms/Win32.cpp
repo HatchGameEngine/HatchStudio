@@ -1,5 +1,5 @@
-#include <SDL2/SDL.h>
-#include <SDL2/SDL_syswm.h>
+#include <SDL.h>
+#include <SDL_syswm.h>
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -392,7 +392,7 @@ namespace UI::Graphics::Renderer {
             LARGE_INTEGER due;
             due.QuadPart = -int64_t(toWait * 1e7);
             auto start = high_resolution_clock::now();
-            SetWaitableTimerEx(timer, &due, 0, NULL, NULL, NULL, 0);
+            SetWaitableTimer(timer, &due, 0, NULL, NULL, FALSE);
             WaitForSingleObject(timer, INFINITE);
             auto end = high_resolution_clock::now();
 

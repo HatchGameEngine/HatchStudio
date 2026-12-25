@@ -1,4 +1,4 @@
-#include <SDL2/SDL.h>
+#include <SDL.h>
 
 // Hatch Required includes
 #include PLATFORM_SETTINGS

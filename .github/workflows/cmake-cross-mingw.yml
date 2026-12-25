@@ -1,0 +1,53 @@
+name: CMake (MinGW)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        build_type: [Release, Debug]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set reusable strings
+      id: strings
+      shell: bash
+      run: |
+        echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+
+    - name: Setup libraries
+      run: sudo apt-get update && sudo apt-get install -y libsdl2-dev gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64
+
+    - name: Configure CMake
+      run: >
+        cmake -B ${{ steps.strings.outputs.build-output-dir }}
+        -S ${{ github.workspace }}/Projects/CMake/
+        -DCMAKE_TOOLCHAIN_FILE=MinGW-Toolchain.cmake
+
+    - name: Build
+      run: cmake --build ${{ steps.strings.outputs.build-output-dir }} --config ${{ matrix.build_type }} --parallel 4
+
+    - name: Prepare build upload
+      run: |
+        mkdir artifact
+        cp build/HatchStudio.exe artifact/HatchStudio.exe
+        cp -r Resources_Editor artifact/Resources_Editor
+
+    - name: Upload build
+      uses: actions/upload-artifact@v4
+      with:
+        name: HatchStudio-Windows-MinGW-${{ matrix.build_type }}-${{ github.sha }}
+        path: artifact/
+        retention-days: 7

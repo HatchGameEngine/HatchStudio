@@ -80,7 +80,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
     <TargetName>Game</TargetName>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\Source;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\Source;$(SolutionDir)..\..\Meta\win\include\SDL2;$(IncludePath);</IncludePath>
     <LibraryPath>$(LibraryPath)</LibraryPath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
@@ -88,7 +88,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
     <TargetName>Game</TargetName>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\Source;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\Source;$(SolutionDir)..\..\Meta\win\include\SDL2;$(IncludePath);</IncludePath>
     <LibraryPath>$(LibraryPath)</LibraryPath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
@@ -96,7 +96,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
     <TargetName>Game</TargetName>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\Source;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\Source;$(SolutionDir)..\..\Meta\win\include\SDL2;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
     <LibraryPath>$(LibraryPath)</LibraryPath>
@@ -104,7 +104,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
     <TargetName>Game</TargetName>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\Source;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\Source;$(SolutionDir)..\..\Meta\win\include\SDL2;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
     <LibraryPath>$(LibraryPath)</LibraryPath>

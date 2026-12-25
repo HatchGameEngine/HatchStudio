@@ -6,10 +6,6 @@ extern "C" {
 
 #include <Hatch/Primitives.h>
 
-#if defined(_MACOS) || defined(_WINDOWS)
-#define USE_NATIVE_MENU
-#endif
-
 enum ShortcutModifier {
     SM_NONE = 0x00,
     SM_CONTROL = 0x100,

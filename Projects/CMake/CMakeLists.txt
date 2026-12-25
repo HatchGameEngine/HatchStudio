@@ -9,17 +9,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 set(STUDIO_SOURCES_DIR "${CMAKE_SOURCE_DIR}/../../Source/Editor")
 set(STUDIO_HATCH_DIR "${CMAKE_SOURCE_DIR}/../../Source/Hatch")
 set(STUDIO_INCLUDES_DIR "${CMAKE_SOURCE_DIR}/../../Include")
+set(STUDIO_META_DIR "${CMAKE_SOURCE_DIR}/../../Meta")
 
-add_executable(${PROJECT_NAME})
-
-target_include_directories(${PROJECT_NAME} PUBLIC
-  ${STUDIO_SOURCES_DIR}
-  ${STUDIO_INCLUDES_DIR}
-)
-
-set(CMAKE_CXX_FLAGS "-Wno-changes-meaning")
-
-target_sources(${PROJECT_NAME} PUBLIC
+set(STUDIO_SOURCES
   ${STUDIO_SOURCES_DIR}/UI/Platforms/Common.cpp
   ${STUDIO_INCLUDES_DIR}/Hatch/Libraries/miniz.c
   ${STUDIO_SOURCES_DIR}/Libraries/clip.cpp
@@ -118,36 +110,11 @@ target_sources(${PROJECT_NAME} PUBLIC
   ${STUDIO_SOURCES_DIR}/UI/System/SystemDialog.hpp
 )
 
-target_compile_definitions(${PROJECT_NAME} PUBLIC
-  PLATFORM_SETTINGS=<Studio/Settings.h>
-)
-
-if(${CMAKE_SYSTEM_NAME} MATCHES "Windows")
-  target_compile_definitions(${PROJECT_NAME} PUBLIC
-    WIN32 _WINDOWS -DUSE_NATIVE_MENU
-  )
-
-  target_include_directories(${PROJECT_NAME} PUBLIC
-    win/include
-    win/include/SDL2
-  )
-
-  target_sources(${PROJECT_NAME} PUBLIC
-    ${STUDIO_SOURCES_DIR}/UI/Platforms/Win32.cpp
-    ${STUDIO_SOURCES_DIR}/Libraries/clip_win.cpp)
-
-  target_link_libraries(${PROJECT_NAME}
-    ${CMAKE_SOURCE_DIR}/win/lib/${TOOLCHAIN_PREFIX}/libSDL2.dll.a
-    ${CMAKE_SOURCE_DIR}/win/lib/${TOOLCHAIN_PREFIX}/libSDL2main.a
-    -static -lmingw32 -mwindows -lshlwapi -lwindowscodecs
-  )
-else()
-  target_sources(${PROJECT_NAME} PUBLIC
-    ${STUDIO_SOURCES_DIR}/UI/Platforms/Linux.cpp
-    ${STUDIO_SOURCES_DIR}/Libraries/clip_none.cpp)
-
-  find_package(SDL2 REQUIRED)
-  target_link_libraries(${PROJECT_NAME} ${SDL2_LIBRARIES})
+# Find platform cmake file
+find_file(PLATFORM_FILE NAMES "${CMAKE_SYSTEM_NAME}.cmake" PATHS "${CMAKE_SOURCE_DIR}/Platforms" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
+if(NOT PLATFORM_FILE)
+  message(FATAL_ERROR "Could not find cmake file for target: '${CMAKE_SYSTEM_NAME}'")
 endif()
+include(${PLATFORM_FILE})
 
 add_definitions(-DSDL_MAIN_HANDLED)
