@@ -74,43 +74,43 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(IncludePath);</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(SolutionDir)..\..\Meta\win\include\SDL2;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
-    <LibraryPath>$(SolutionDir)..\..\lib\msvc\x86;$(LibraryPath)</LibraryPath>
+    <LibraryPath>$(SolutionDir)..\..\Meta\win\lib\msvc\x86;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(IncludePath);</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(SolutionDir)..\..\Meta\win\include\SDL2;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
-    <LibraryPath>$(SolutionDir)..\..\lib\msvc\x86;$(LibraryPath)</LibraryPath>
+    <LibraryPath>$(SolutionDir)..\..\Meta\win\lib\msvc\x86;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(IncludePath);</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(SolutionDir)..\..\Meta\win\include\SDL2;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
-    <LibraryPath>$(SolutionDir)..\..\lib\msvc\x64;$(LibraryPath)</LibraryPath>
+    <LibraryPath>$(SolutionDir)..\..\Meta\win\lib\msvc\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(IncludePath);</IncludePath>
+    <IncludePath>$(SolutionDir)..\..\Include;$(SolutionDir)..\..\Source\Editor;$(SolutionDir)..\..\Meta\win\include\SDL2;$(IncludePath);</IncludePath>
     <OutDir>$(ProjectDir)Output\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>Output\$(Platform)\$(Configuration)\</IntDir>
-    <LibraryPath>$(SolutionDir)..\..\lib\msvc\x64;$(LibraryPath)</LibraryPath>
+    <LibraryPath>$(SolutionDir)..\..\Meta\win\lib\msvc\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;_WINDOWS;_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;USE_NATIVE_MENU;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;_WINDOWS;_DEBUG;_CRT_SECURE_NO_WARNINGS;USE_NATIVE_MENU;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>shlwapi.lib;SDL2.lib;SDL2main.lib;winmm.lib;imm32.lib;version.lib;setupapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
@@ -122,12 +122,12 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;_WINDOWS;WIN32;_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;USE_NATIVE_MENU;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;_WINDOWS;WIN32;_CRT_SECURE_NO_WARNINGS;NDEBUG;USE_NATIVE_MENU;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -139,12 +139,12 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;_DEBUG;_CONSOLE;USE_NATIVE_MENU;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;_DEBUG;USE_NATIVE_MENU;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>shlwapi.lib;SDL2.lib;SDL2main.lib;winmm.lib;imm32.lib;version.lib;setupapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
@@ -156,12 +156,12 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;NDEBUG;_CONSOLE;USE_NATIVE_MENU;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PLATFORM_SETTINGS=&lt;Studio/Settings.h&gt;;HATCHSTUDIO_STRING_REFERENCES;NDEBUG;USE_NATIVE_MENU;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
